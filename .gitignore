@@ -1,0 +1,12 @@
+.agent-ops/
+.env
+*.env
+credentials*
+__pycache__/
+*.pyc
+.venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+node_modules/
