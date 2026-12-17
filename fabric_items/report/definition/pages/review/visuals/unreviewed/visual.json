@@ -1,0 +1,238 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "unreviewed",
+  "position": {
+    "x": 24,
+    "y": 80,
+    "z": 1,
+    "height": 360,
+    "width": 1232,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_principal"
+                    }
+                  },
+                  "Property": "display_name"
+                }
+              },
+              "queryRef": "dim_principal.display_name",
+              "nativeQueryRef": "display_name",
+              "displayName": "Identity"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_principal"
+                    }
+                  },
+                  "Property": "identity_type"
+                }
+              },
+              "queryRef": "dim_principal.identity_type",
+              "nativeQueryRef": "identity_type",
+              "displayName": "Type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_principal"
+                    }
+                  },
+                  "Property": "suggested_label"
+                }
+              },
+              "queryRef": "dim_principal.suggested_label",
+              "nativeQueryRef": "suggested_label",
+              "displayName": "Suggested"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_principal"
+                    }
+                  },
+                  "Property": "suggested_reason"
+                }
+              },
+              "queryRef": "dim_principal.suggested_reason",
+              "nativeQueryRef": "suggested_reason",
+              "displayName": "Why"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_principal"
+                    }
+                  },
+                  "Property": "events_30d"
+                }
+              },
+              "queryRef": "dim_principal.events_30d",
+              "nativeQueryRef": "events_30d",
+              "displayName": "Events, 30 days"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_principal"
+                    }
+                  },
+                  "Property": "last_seen"
+                }
+              },
+              "queryRef": "dim_principal.last_seen",
+              "nativeQueryRef": "last_seen",
+              "displayName": "Last seen (UTC)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_principal"
+                    }
+                  },
+                  "Property": "principal_key"
+                }
+              },
+              "queryRef": "dim_principal.principal_key",
+              "nativeQueryRef": "principal_key",
+              "displayName": "Key"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dim_principal"
+                  }
+                },
+                "Property": "events_30d"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Unreviewed identities'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Unreviewed identities'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "filter12",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_principal"
+              }
+            },
+            "Property": "label"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "dim_principal",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "t"
+                          }
+                        },
+                        "Property": "label"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "null"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

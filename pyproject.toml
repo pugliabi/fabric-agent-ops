@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-ops"
+version = "0.1.0"
+description = "Monthly active agents for your own Microsoft Fabric tenant"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "azure-identity>=1.17",
+  "mssql-python>=1.0",
+  "requests>=2.31",
+  "tzdata; platform_system == 'Windows'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "deltalake==0.18.2", "pyarrow==17.0.0", "pandas<3", "numpy<2"]  # versions in the Fabric Python runtime
+
+[project.scripts]
+agent-ops = "agent_ops.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_ops"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"maps" = "agent_ops/_data/maps"
+"fabric_items" = "agent_ops/_data/fabric_items"
+"app/src" = "agent_ops/_data/app/src"
+"app/index.html" = "agent_ops/_data/app/index.html"
+"app/fabric.yaml" = "agent_ops/_data/app/fabric.yaml"
+"app/package.json" = "agent_ops/_data/app/package.json"
+"app/package-lock.json" = "agent_ops/_data/app/package-lock.json"
+"app/tsconfig.json" = "agent_ops/_data/app/tsconfig.json"
+"app/vite.config.ts" = "agent_ops/_data/app/vite.config.ts"
+"app/rayfin/rayfin.yml" = "agent_ops/_data/app/rayfin/rayfin.yml"
+"app/rayfin/tsconfig.json" = "agent_ops/_data/app/rayfin/tsconfig.json"
+"app/rayfin/connectors" = "agent_ops/_data/app/rayfin/connectors"
+"app/rayfin/functions/src" = "agent_ops/_data/app/rayfin/functions/src"
+"app/rayfin/functions/package.json" = "agent_ops/_data/app/rayfin/functions/package.json"
+"app/rayfin/functions/package-lock.json" = "agent_ops/_data/app/rayfin/functions/package-lock.json"
+"app/rayfin/functions/tsconfig.json" = "agent_ops/_data/app/rayfin/functions/tsconfig.json"
+"app/rayfin/functions/host.json" = "agent_ops/_data/app/rayfin/functions/host.json"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

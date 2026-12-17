@@ -1,0 +1,14 @@
+table dim_surface
+
+	column surface
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: surface
+
+	partition dim_surface = entity
+		mode: directLake
+		source
+			entityName: dim_surface
+			schemaName: dbo
+			expressionSource: 'DirectLake - AgentOps_LH'

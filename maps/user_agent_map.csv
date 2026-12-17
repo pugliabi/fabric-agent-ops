@@ -1,0 +1,5 @@
+pattern,family
+azure-logic-apps|microsoft-flow,Power Automate flow
+Python-urllib|python-requests|aiohttp|\bcurl\b|\bnode\b|okhttp|Go-http-client,Script or SDK
+OneLakeClient,Spark or OneLake client
+Mozilla|Power%20BI|PowerBI,Interactive (human)

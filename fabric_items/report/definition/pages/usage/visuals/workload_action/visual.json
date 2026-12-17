@@ -1,0 +1,113 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "workload_action",
+  "position": {
+    "x": 24,
+    "y": 432,
+    "z": 7,
+    "height": 264,
+    "width": 500,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_surface"
+                    }
+                  },
+                  "Property": "surface"
+                }
+              },
+              "queryRef": "dim_surface.surface",
+              "nativeQueryRef": "surface",
+              "displayName": "Workload",
+              "active": true
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_action"
+                    }
+                  },
+                  "Property": "action"
+                }
+              },
+              "queryRef": "dim_action.action",
+              "nativeQueryRef": "action",
+              "displayName": "Action",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_agent_activity_daily"
+                    }
+                  },
+                  "Property": "Agent Events"
+                }
+              },
+              "queryRef": "fact_agent_activity_daily.Agent Events",
+              "nativeQueryRef": "Agent Events"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Events by workload and action'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Events by workload and action'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

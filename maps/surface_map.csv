@@ -1,0 +1,18 @@
+source_value,surface
+Dataset,Semantic model
+Model,Semantic model
+SemanticModel,Semantic model
+Report,Report
+Lakehouse,Lakehouse
+SynapseNotebook,Notebook
+Notebook,Notebook
+Pipeline,Pipeline
+DataPipeline,Pipeline
+Dashboard,Dashboard
+Warehouse,Warehouse
+SQLEndpoint,Warehouse
+SQLDatabase,SQL database
+SqlAnalyticsEndpoint,Warehouse
+SQLDbNative,SQL database
+LLMPlugin,Data agent
+AppBackend,Fabric app

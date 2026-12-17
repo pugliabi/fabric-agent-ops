@@ -1,0 +1,46 @@
+id: Agent Ops
+name: Agent Ops
+version: 1.0.0
+services:
+  auth:
+    enabled: true
+    fabric:
+      enabled: true
+    allowedRedirectUris:
+      - http://localhost:5173
+  data:
+    enabled: false
+  staticHosting:
+    enabled: true
+    folder: dist
+    buildCommand: npm run build
+    indexDocument: index.html
+    assetAccess: protected
+  functions:
+    enabled: true
+    auth:
+      type: application
+    buildCommand: npm run build
+connectors:
+  - name: registry
+    type: fabric-sqldatabase
+    config:
+      workspaceId: {{WORKSPACE_ID}}
+      itemId: {{DATABASE_ID}}
+    auth:
+      type: delegated
+    operations:
+      - name: read
+      - name: create
+      - name: update
+      - name: delete
+  - name: model
+    type: fabric-semanticmodel
+    version: "1"
+    config:
+      workspaceId: {{WORKSPACE_ID}}
+      itemId: {{SEMANTIC_MODEL_ID}}
+    auth:
+      type: delegated
+    operations:
+      - name: executeQuery

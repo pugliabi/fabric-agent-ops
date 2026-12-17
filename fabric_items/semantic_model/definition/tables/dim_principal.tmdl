@@ -1,0 +1,99 @@
+table dim_principal
+
+	column principal_key
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: principal_key
+
+	column display_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: display_name
+
+	column identity_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: identity_type
+
+	column label
+		dataType: string
+		summarizeBy: none
+		sourceColumn: label
+
+	column agent_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: agent_name
+
+	column owner_upn
+		dataType: string
+		summarizeBy: none
+		sourceColumn: owner_upn
+
+	column tool
+		dataType: string
+		summarizeBy: none
+		sourceColumn: tool
+
+	column mixed
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: mixed
+
+	column is_verified_agent
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_verified_agent
+
+	column name_resolved
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: name_resolved
+
+	column suggested_label
+		dataType: string
+		summarizeBy: none
+		sourceColumn: suggested_label
+
+	column suggested_reason
+		dataType: string
+		summarizeBy: none
+		sourceColumn: suggested_reason
+
+	column rhythm_score
+		dataType: double
+		summarizeBy: none
+		sourceColumn: rhythm_score
+
+	column events_30d
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: events_30d
+
+	column first_seen
+		dataType: string
+		summarizeBy: none
+		sourceColumn: first_seen
+
+	column last_seen
+		dataType: string
+		summarizeBy: none
+		sourceColumn: last_seen
+
+	column aliases
+		dataType: string
+		summarizeBy: none
+		sourceColumn: aliases
+
+	column possible_merges
+		dataType: string
+		summarizeBy: none
+		sourceColumn: possible_merges
+
+	partition dim_principal = entity
+		mode: directLake
+		source
+			entityName: dim_principal
+			schemaName: dbo
+			expressionSource: 'DirectLake - AgentOps_LH'

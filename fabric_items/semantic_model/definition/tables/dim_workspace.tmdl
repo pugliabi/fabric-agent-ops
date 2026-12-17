@@ -1,0 +1,19 @@
+table dim_workspace
+
+	column workspace_id
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: workspace_id
+
+	column workspace_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: workspace_name
+
+	partition dim_workspace = entity
+		mode: directLake
+		source
+			entityName: dim_workspace
+			schemaName: dbo
+			expressionSource: 'DirectLake - AgentOps_LH'

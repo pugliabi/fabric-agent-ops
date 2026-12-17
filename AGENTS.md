@@ -25,4 +25,19 @@ Run the tests, and for anything that touches Fabric, run the install smoke test 
 
 ## Command reference
 
-To be written as the CLI is built (spec section 11). Keep it to one page.
+Every command accepts `--json` (result on stdout, progress on stderr), `--workspace` and `--auth browser|service-principal|azure-cli`. After `init`, the workspace is remembered in `.agent-ops/state.json` in the current folder. Failures exit 1 and, with `--json`, print `{"error": "..."}`.
+
+For unattended use, set `AGENT_OPS_TENANT_ID`, `AGENT_OPS_CLIENT_ID` and `AGENT_OPS_CLIENT_SECRET`, or `AGENT_OPS_AUTH=azure-cli`.
+
+| Command | Does |
+|---|---|
+| `init --workspace <name or id> [--time-zone <IANA>] [--retention-days N] [--no-app] [--no-run]` | Creates or repairs every item, loads the history, prints the link. Safe to repeat |
+| `doctor` | Checks permissions and item health. Each problem comes with its fix |
+| `refresh [--days N]` | Runs the pipeline now and waits for it (2 to 4 minutes) |
+| `candidates [--all]` | Unreviewed identities with evidence and a suggested label |
+| `verify <principal> --label Agent\|Automation\|Human\|Ignore\|Mixed [--name] [--owner] [--tool]` | Labels one identity. `<principal>` is a key, an alias, a name, or an unambiguous start of one |
+| `merge <alias> <principal>` / `split <alias>` | Joins an alias to another identity, or makes it stand alone |
+| `metrics [--by surface,action,workspace,agent,item] [--period day,week,month] [--agent <principal>]` | The dashboard's numbers, read from `AgentOps_SM`. `--agent` limits everything to one identity. `item` lists the top 20 |
+| `uninstall --yes` | Deletes every item `init` created, including the registry and all history |
+
+`verify`, `merge` and `split` change the numbers only after the next `refresh`. Do not label identities on a person's behalf: ask who they are first.

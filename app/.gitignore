@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+.env.*
+rayfin/.env*
+rayfin/.deployments.json
+rayfin/.temp/
+rayfin/functions/dist/
+rayfin/functions/local.settings.json
+rayfin/functions/runtimemetadata.json
+rayfin/functions/deploymetadata.json
+# Read from the live database at install time
+rayfin/connectors/registry/metadata.json
+rayfin/.lockfile.json

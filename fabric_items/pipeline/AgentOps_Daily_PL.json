@@ -1,0 +1,33 @@
+{
+  "properties": {
+    "description": "Loads the Fabric activity log and rebuilds the Agent Ops tables.",
+    "parameters": {
+      "days": { "type": "int", "defaultValue": 2 }
+    },
+    "activities": [
+      {
+        "name": "Load",
+        "type": "TridentNotebook",
+        "dependsOn": [],
+        "policy": { "timeout": "0.04:00:00", "retry": 1, "retryIntervalInSeconds": 60 },
+        "typeProperties": {
+          "notebookId": "{{LOAD_NOTEBOOK_ID}}",
+          "workspaceId": "{{WORKSPACE_ID}}",
+          "parameters": {
+            "days": { "value": { "value": "@pipeline().parameters.days", "type": "Expression" }, "type": "int" }
+          }
+        }
+      },
+      {
+        "name": "Transform",
+        "type": "TridentNotebook",
+        "dependsOn": [ { "activity": "Load", "dependencyConditions": [ "Succeeded" ] } ],
+        "policy": { "timeout": "0.04:00:00", "retry": 1, "retryIntervalInSeconds": 60 },
+        "typeProperties": {
+          "notebookId": "{{TRANSFORM_NOTEBOOK_ID}}",
+          "workspaceId": "{{WORKSPACE_ID}}"
+        }
+      }
+    ]
+  }
+}

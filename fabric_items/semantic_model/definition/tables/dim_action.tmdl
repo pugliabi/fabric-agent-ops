@@ -1,0 +1,21 @@
+table dim_action
+
+	column action
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: action
+		sortByColumn: sort_order
+
+	column sort_order
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: sort_order
+
+	partition dim_action = entity
+		mode: directLake
+		source
+			entityName: dim_action
+			schemaName: dbo
+			expressionSource: 'DirectLake - AgentOps_LH'

@@ -1,0 +1,25 @@
+table dim_item
+
+	column item_key
+		dataType: string
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: item_key
+
+	column item_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_name
+
+	column item_surface
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_surface
+
+	partition dim_item = entity
+		mode: directLake
+		source
+			entityName: dim_item
+			schemaName: dbo
+			expressionSource: 'DirectLake - AgentOps_LH'

@@ -1,0 +1,161 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "agent_table",
+  "position": {
+    "x": 316,
+    "y": 80,
+    "z": 2,
+    "height": 92,
+    "width": 940,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_principal"
+                    }
+                  },
+                  "Property": "display_name"
+                }
+              },
+              "queryRef": "dim_principal.display_name",
+              "nativeQueryRef": "display_name",
+              "displayName": "Agent"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_principal"
+                    }
+                  },
+                  "Property": "owner_upn"
+                }
+              },
+              "queryRef": "dim_principal.owner_upn",
+              "nativeQueryRef": "owner_upn",
+              "displayName": "Owner"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_principal"
+                    }
+                  },
+                  "Property": "tool"
+                }
+              },
+              "queryRef": "dim_principal.tool",
+              "nativeQueryRef": "tool",
+              "displayName": "Tool"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_principal"
+                    }
+                  },
+                  "Property": "mixed"
+                }
+              },
+              "queryRef": "dim_principal.mixed",
+              "nativeQueryRef": "mixed",
+              "displayName": "Also runs schedules"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_principal"
+                    }
+                  },
+                  "Property": "last_seen"
+                }
+              },
+              "queryRef": "dim_principal.last_seen",
+              "nativeQueryRef": "last_seen",
+              "displayName": "Last seen (UTC)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_agent_activity_daily"
+                    }
+                  },
+                  "Property": "Agent Events"
+                }
+              },
+              "queryRef": "fact_agent_activity_daily.Agent Events",
+              "nativeQueryRef": "Agent Events",
+              "displayName": "Events"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_agent_activity_daily"
+                    }
+                  },
+                  "Property": "Agent Active Days"
+                }
+              },
+              "queryRef": "fact_agent_activity_daily.Agent Active Days",
+              "nativeQueryRef": "Agent Active Days",
+              "displayName": "Active days"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_agent_activity_daily"
+                  }
+                },
+                "Property": "Agent Events"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Agents, with owner, tool and usage'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

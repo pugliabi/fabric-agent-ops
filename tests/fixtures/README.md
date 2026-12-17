@@ -23,7 +23,7 @@
 | `person@example.com` | 0 | A human. Most events are Power Automate flows (see `UserAgent`); a few are a browser and the mobile app |
 | `Unknown` | 0 | Notebook session events with no user |
 | `System` | 4 | System events |
-| null | 6 | Two events with no user |
+| `"None"` (the string) | 6 | Two events with no user |
 
 The first three rows are one identity. Nothing in the events links the app ID to the object ID, so tests must supply that alias (`907a70c3-…` maps to the same principal as `fc132d0d-…`), as a Microsoft Graph lookup would in production.
 

@@ -1,0 +1,129 @@
+table fact_agent_activity_daily
+
+	/// Verified agents with at least one event in the dates, surfaces, actions and workspaces selected. Never add it up across slices.
+	measure 'Active Agents' = CALCULATE ( DISTINCTCOUNT ( fact_agent_activity_daily[principal_key] ), KEEPFILTERS ( dim_principal[label] = "Agent" ) )
+		formatString: #,##0
+
+	/// Active agents on the last complete day that was loaded.
+	measure 'Daily Active Agents' =
+			VAR _last = [Last Loaded Day]
+			RETURN
+				COALESCE ( CALCULATE ( [Active Agents], REMOVEFILTERS ( dim_date ), dim_date[date] = _last ), 0 )
+		formatString: #,##0
+
+	/// Active agents over the 7 days ending on the last loaded day.
+	measure 'Weekly Active Agents' =
+			VAR _last = [Last Loaded Day]
+			RETURN
+				COALESCE ( CALCULATE ( [Active Agents], REMOVEFILTERS ( dim_date ), dim_date[date] > _last - 7, dim_date[date] <= _last ), 0 )
+		formatString: #,##0
+
+	/// Active agents over the 30 days ending on the last loaded day.
+	measure 'Monthly Active Agents' =
+			VAR _last = [Last Loaded Day]
+			RETURN
+				COALESCE ( CALCULATE ( [Active Agents], REMOVEFILTERS ( dim_date ), dim_date[date] > _last - 30, dim_date[date] <= _last ), 0 )
+		formatString: #,##0
+
+	/// Every active non-human identity, reviewed or not.
+	measure 'Active Principals' = CALCULATE ( DISTINCTCOUNT ( fact_agent_activity_daily[principal_key] ), KEEPFILTERS ( dim_principal[label] <> "Human" ) )
+		formatString: #,##0
+
+	/// Active identities nobody has labelled yet.
+	measure 'Unreviewed Identities' = COALESCE ( CALCULATE ( DISTINCTCOUNT ( fact_agent_activity_daily[principal_key] ), KEEPFILTERS ( ISBLANK ( dim_principal[label] ) ) ), 0 )
+		formatString: #,##0
+
+	/// Active identities labelled Automation.
+	measure 'Active Automations' = CALCULATE ( DISTINCTCOUNT ( fact_agent_activity_daily[principal_key] ), KEEPFILTERS ( dim_principal[label] = "Automation" ) )
+		formatString: #,##0
+
+	/// Active agents divided by the people who own them.
+	measure 'Agents per Person' =
+			VAR _owners =
+				CALCULATETABLE ( SUMMARIZE ( fact_agent_activity_daily, dim_principal[owner_upn] ), KEEPFILTERS ( dim_principal[label] = "Agent" ) )
+			RETURN
+				COALESCE ( DIVIDE ( [Active Agents], COUNTROWS ( FILTER ( _owners, NOT ISBLANK ( dim_principal[owner_upn] ) ) ) ), 0 )
+		formatString: 0.0
+
+	/// Average daily active agents over the last 30 loaded days, divided by monthly active agents.
+	measure 'Stickiness' =
+			VAR _last = [Last Loaded Day]
+			VAR _days =
+				CALCULATETABLE ( VALUES ( dim_date[date] ), REMOVEFILTERS ( dim_date ), dim_date[is_loaded] = TRUE (), dim_date[date] > _last - 30, dim_date[date] <= _last )
+			RETURN
+				COALESCE ( DIVIDE ( AVERAGEX ( _days, CALCULATE ( COALESCE ( [Active Agents], 0 ), ALLEXCEPT ( dim_date, dim_date[date] ) ) ), [Monthly Active Agents] ), 0 )
+		formatString: 0%
+
+	/// Events by verified agents.
+	measure 'Agent Events' = CALCULATE ( SUM ( fact_agent_activity_daily[event_count] ), KEEPFILTERS ( dim_principal[is_verified_agent] = TRUE () ) )
+		formatString: #,##0
+
+	/// Days on which a verified agent did something.
+	measure 'Agent Active Days' = CALCULATE ( DISTINCTCOUNT ( fact_agent_activity_daily[event_date] ), KEEPFILTERS ( dim_principal[label] = "Agent" ) )
+		formatString: #,##0
+
+	/// Workspaces verified agents touched. Activity outside any workspace is left out.
+	measure 'Agent Workspaces' = CALCULATE ( DISTINCTCOUNT ( fact_agent_activity_daily[workspace_id] ), KEEPFILTERS ( dim_principal[label] = "Agent" ), KEEPFILTERS ( fact_agent_activity_daily[workspace_id] <> "(none)" ) )
+		formatString: #,##0
+
+	/// Items verified agents touched. Activity that names no item is left out.
+	measure 'Agent Items' = CALCULATE ( DISTINCTCOUNT ( fact_agent_activity_daily[item_key] ), KEEPFILTERS ( dim_principal[label] = "Agent" ), KEEPFILTERS ( fact_agent_activity_daily[item_key] <> "(none)" ) )
+		formatString: #,##0
+
+	/// The last complete day in the configured time zone.
+	measure 'Last Loaded Day' = CALCULATE ( MAX ( dim_date[date] ), REMOVEFILTERS ( dim_date ), dim_date[is_loaded] = TRUE () )
+		formatString: yyyy-mm-dd
+
+	/// Events whose activity name or object type is not in the maps yet.
+	measure 'Unmapped Events' = SUM ( unmapped_activities[event_count] )
+		formatString: #,##0
+
+	column event_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: event_date
+
+	column principal_key
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: principal_key
+
+	column workspace_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: workspace_id
+
+	column item_key
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: item_key
+
+	column surface
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: surface
+
+	column action
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: action
+
+	column event_count
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: event_count
+
+	partition fact_agent_activity_daily = entity
+		mode: directLake
+		source
+			entityName: fact_agent_activity_daily
+			schemaName: dbo
+			expressionSource: 'DirectLake - AgentOps_LH'

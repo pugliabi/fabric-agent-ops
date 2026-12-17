@@ -1,0 +1,23 @@
+relationship fact_to_date
+	fromColumn: fact_agent_activity_daily.event_date
+	toColumn: dim_date.date
+
+relationship fact_to_principal
+	fromColumn: fact_agent_activity_daily.principal_key
+	toColumn: dim_principal.principal_key
+
+relationship fact_to_workspace
+	fromColumn: fact_agent_activity_daily.workspace_id
+	toColumn: dim_workspace.workspace_id
+
+relationship fact_to_item
+	fromColumn: fact_agent_activity_daily.item_key
+	toColumn: dim_item.item_key
+
+relationship fact_to_surface
+	fromColumn: fact_agent_activity_daily.surface
+	toColumn: dim_surface.surface
+
+relationship fact_to_action
+	fromColumn: fact_agent_activity_daily.action
+	toColumn: dim_action.action

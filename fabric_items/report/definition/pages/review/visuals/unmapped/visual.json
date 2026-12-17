@@ -1,0 +1,121 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "unmapped",
+  "position": {
+    "x": 24,
+    "y": 452,
+    "z": 2,
+    "height": 244,
+    "width": 1232,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "unmapped_activities"
+                    }
+                  },
+                  "Property": "kind"
+                }
+              },
+              "queryRef": "unmapped_activities.kind",
+              "nativeQueryRef": "kind",
+              "displayName": "Kind"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "unmapped_activities"
+                    }
+                  },
+                  "Property": "value"
+                }
+              },
+              "queryRef": "unmapped_activities.value",
+              "nativeQueryRef": "value",
+              "displayName": "Name in the log"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "unmapped_activities"
+                    }
+                  },
+                  "Property": "event_count"
+                }
+              },
+              "queryRef": "unmapped_activities.event_count",
+              "nativeQueryRef": "event_count",
+              "displayName": "Events"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "unmapped_activities"
+                  }
+                },
+                "Property": "event_count"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Unmapped activities: these still count as active, but have no action or surface yet'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Unmapped activities: these still count as active, but have no action or surface yet'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
