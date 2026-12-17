@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "agent-ops"
 version = "0.1.0"
-description = "Monthly active agents for your own Microsoft Fabric tenant"
+description = "Monthly Active Agents (MAA) for Microsoft Fabric"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"

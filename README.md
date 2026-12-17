@@ -1,19 +1,31 @@
 <p align="center">
-  <img src="docs/images/agent-ops-banner.png" alt="Agent Ops for Fabric: monthly active agents for your own Microsoft Fabric tenant" width="100%">
+  <img src="docs/images/agent-ops-banner.png" alt="Agent Ops: Monthly Active Agents (MAA) for Microsoft Fabric" width="100%">
 </p>
 
 # Agent Ops for Fabric
 
-See which AI agents are active in your Microsoft Fabric tenant, and what they work on.
+**Monthly Active Agents (MAA) for Microsoft Fabric.** See how many AI agents work in your tenant each month, and what each one does.
 
 <p align="center">
   <a href="docs/video/agent-ops-tour.mp4"><img src="docs/images/agent-ops-tour.gif" alt="Preview of the Agent Ops tour video. Select it to open the full video." width="100%"></a>
 </p>
-<p align="center"><a href="docs/video/agent-ops-tour.mp4"><strong>Watch the full video</strong></a> (91 seconds, captions, no sound): what Agent Ops is, how to install it, and what each tab shows.</p>
+<p align="center"><a href="docs/video/agent-ops-tour.mp4"><strong>Watch the full video</strong></a> (1 min 43 s, captions, no sound): what MAA is, how to install Agent Ops, and what each tab shows.</p>
 
 Every name and number in the pictures and the video is invented sample data.
 
-A guided setup builds everything inside a Fabric workspace you choose: a lakehouse, two notebooks, a daily pipeline, a small database, a semantic model, a Power BI report and a Fabric app. The pipeline loads your tenant's activity log. Agent Ops suggests which identities look like agents, a person confirms them, and the app then shows how many were active per day, week and month and what they did.
+## What is MAA?
+
+**Monthly Active Agents is the number of different AI agents that did something in your Fabric tenant in the last 30 days.** It is to agents what monthly active users (MAU) is to people.
+
+- **Agents, not events.** An agent counts once, however much it did.
+- **Confirmed, not guessed.** Agent Ops suggests which identities are agents. Only the ones a person confirms count.
+- **At work, not just set up.** An agent that did nothing in those 30 days does not count.
+
+From that one number you can go down to which agents, in which workspaces, on which items and on which days. More: [Monthly Active Agents](docs/monthly-active-agents.md).
+
+## What you get
+
+A guided setup builds everything inside a Fabric workspace you choose: a lakehouse, two notebooks, a daily pipeline, a small database, a semantic model, a Power BI report and a Fabric app. The pipeline loads your tenant's activity log. Agent Ops suggests which identities look like agents, a person confirms them, and the app then shows your MAA, the weekly and daily counts, and what the agents did.
 
 Your data stays in your tenant. Nothing is hosted elsewhere, and no AI model is called: the suggestions are fixed rules.
 
@@ -36,7 +48,7 @@ No git? Use **Code > Download ZIP** on GitHub, unzip it, and run `python install
 
 The setup asks its questions first. After that the install takes about five minutes and needs nothing from you. Run `python install.py` again at any time to repair or update it: it does not create duplicates, and it keeps your labels. Full walkthrough in [Getting Started](docs/getting-started.md).
 
-**Then label your agents.** Nothing counts as an agent until a person has labelled it, so the numbers start at zero.
+**Then label your agents to get your first MAA.** Nothing counts as an agent until a person has labelled it, so MAA starts at zero. Labels also apply to the history already loaded, so you do not have to wait a month.
 
 ## A tour of what you can do
 
@@ -48,19 +60,19 @@ The setup asks its questions first. After that the install takes about five minu
 
 It answers: *which of my workspaces can I put this in?*
 
-### See how many agents are active
+### See your Monthly Active Agents (MAA)
 
-![The Active agents tab: headline cards, a trend of active agents, a table of surfaces and actions, and agents by workspace](docs/images/app-active-agents.png)
+![The Active agents tab: Monthly Active Agents and five other cards, a trend of active agents, a table of surfaces and actions, and agents by workspace](docs/images/app-active-agents.png)
 
-**Active agents** opens with cards for the last 1, 7 and 30 days. Below them are a trend by day, week or month, a table of what agents touched and what they did to it, and the number of agents in each workspace.
+**Active agents** opens with your MAA, followed by the weekly and daily counts. Below them are a trend by day, week or month, a table of what agents touched and what they did to it, and the number of agents in each workspace.
 
-It answers: *how many agents did we have this month, and in which workspaces?*
+It answers: *what is our MAA, is it growing, and in which workspaces do those agents work?*
 
 ### See everything they did
 
 ![The Total usage tab: events over time stacked by workload, with tables and bars by action, agent, workspace and item](docs/images/app-total-usage.png)
 
-**Total usage** adds up the work of every agent. A stacked chart shows events over time by workload, and the panels below split them by action, agent, workspace and item. Switch between 7 days, 30 days and everything loaded, and select an agent's bar to open its detail.
+MAA says how many agents were active. **Total usage** says how much they did: it adds up the work of every agent. A stacked chart shows events over time by workload, and the panels below split them by action, agent, workspace and item. Switch between 7 days, 30 days and everything loaded, and select an agent's bar to open its detail.
 
 It answers: *which parts of Fabric do our agents use most, and which agent is the busiest?*
 
@@ -72,7 +84,7 @@ It answers: *which parts of Fabric do our agents use most, and which agent is th
 
 It answers: *what did this agent touch last week?*
 
-### Decide what counts as an agent
+### Decide what counts towards MAA
 
 ![The Review identities tab: an identity with its suggested label and evidence, next to the form to label it](docs/images/app-review-identities.png)
 
@@ -95,7 +107,7 @@ The same work from a terminal, for people, scripts and agents. Every command exc
 | `agent-ops candidates` | Lists identities nobody has reviewed, with evidence and a suggested label |
 | `agent-ops verify <key> --label Agent` | Labels one identity |
 | `agent-ops merge <alias> <key>` / `agent-ops split <alias>` | Joins two identities, or separates them |
-| `agent-ops metrics` | Prints the numbers the dashboard shows |
+| `agent-ops metrics` | Prints your MAA and the other numbers the dashboard shows |
 | `agent-ops uninstall` | Deletes every item it created, including your labels, after asking |
 
 `install.py` puts the command in a private Python environment, so type `.venv\Scripts\agent-ops` on Windows or `.venv/bin/agent-ops` elsewhere. Run it from the folder you installed from. Recipes are in [Examples](docs/examples.md), and every option is in [Configuration](docs/configuration.md).
@@ -104,8 +116,8 @@ The same work from a terminal, for people, scripts and agents. Every command exc
 
 ![How Agent Ops works: the activity log goes through two notebooks into a lakehouse and a semantic model, which feeds the app and the report. Labels come from a database](docs/images/how-it-works.png)
 
-- **Active** means at least one event in the activity log.
-- **Daily, weekly and monthly** cards cover 1, 7 and 30 days, ending on the last complete day in your time zone.
+- **MAA** counts the agents with at least one event in the activity log in the 30 days ending on the last complete day in your time zone.
+- **Weekly and daily** active agents (WAA and DAA) are the same count over 7 days and 1 day.
 - **One agent counts once** in a total, even if it appears in several places. The slices of agent counts do not add up, on purpose.
 - **Usage** counts events, so its slices do add up. One task can log many events: writing a table to a lakehouse logs one for each file.
 - **Mixed** is one identity that both follows a schedule and works like an agent. It counts as an agent, and the advice is to give the agent its own identity.
@@ -147,6 +159,7 @@ The logic in `src/agent_ops/core/`, `src/agent_ops/candidates.py` and `maps/` is
 
 ## Documentation
 
+- [Monthly Active Agents](docs/monthly-active-agents.md): what MAA counts, why it moves and how to report it
 - [Getting Started](docs/getting-started.md): install it, label your first agent, check that it works
 - [Features](docs/features.md): every tab, the report and the command line
 - [Examples](docs/examples.md): recipes to copy

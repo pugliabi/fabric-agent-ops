@@ -1,6 +1,6 @@
 # Getting Started
 
-This guide takes you from a downloaded folder to a dashboard with your first labelled agent. For the short version, see the [README quickstart](../README.md#quickstart).
+This guide takes you from a downloaded folder to your first [Monthly Active Agents (MAA)](./monthly-active-agents.md) number. For the short version, see the [README quickstart](../README.md#quickstart).
 
 ## Prerequisites
 
@@ -54,7 +54,7 @@ See [Configuration](./configuration.md#agent-ops-init) for the options and for [
 
 ## Label your first agent
 
-The numbers start at zero, because nothing counts as an agent until a person has labelled it.
+MAA starts at zero, because nothing counts as an agent until a person has labelled it. Once you label one, it counts for all the history that was loaded.
 
 ### In the app
 
@@ -100,7 +100,7 @@ Always use the same folder. It holds `.agent-ops`, which remembers your workspac
 
 1. `agent-ops doctor` prints OK for each check. A problem comes with its fix.
 2. The **Active agents** tab names the last complete day under the cards.
-3. After you label an agent and refresh, **Monthly Active Agents** is at least 1, if that agent was active in those 30 days.
+3. After you label an agent and refresh, **Monthly Active Agents** is at least 1, if that agent was active in those 30 days. That is your first MAA.
 
 ## Update or remove it
 

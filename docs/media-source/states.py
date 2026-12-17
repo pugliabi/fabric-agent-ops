@@ -44,6 +44,7 @@ with sync_playwright() as p:
     shot("review4")
 
     button("Active agents").click()
+    at(page.locator(".card").first, "maa")
     page.mouse.move(5, 5)
     shot("active1")
     hover(27, 42, "line")

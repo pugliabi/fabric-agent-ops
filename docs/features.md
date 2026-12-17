@@ -1,6 +1,6 @@
 # Features
 
-Agent Ops has three ways to look at the same numbers: a Fabric app, a Power BI report and a command line. This page covers each one, grouped by what you want to know. Every name and number in the pictures is invented sample data.
+Agent Ops measures [Monthly Active Agents (MAA)](./monthly-active-agents.md) and shows what is behind the number. There are three ways to look at it: a Fabric app, a Power BI report and a command line. This page covers each one, grouped by what you want to know. Every name and number in the pictures is invented sample data.
 
 ## Guided setup: install it by answering questions
 
@@ -14,15 +14,16 @@ Agent Ops has three ways to look at the same numbers: a Fabric app, a Power BI r
 
 Command line equivalent: `agent-ops init`. Step by step: [Getting Started](./getting-started.md#run-the-setup).
 
-## Active agents: how many, where, doing what
+## Active agents: your MAA, where, doing what
 
-![The Active agents tab: headline cards, a trend of active agents, a table of surfaces and actions, and agents by workspace](images/app-active-agents.png)
+![The Active agents tab: Monthly Active Agents and five other cards, a trend of active agents, a table of surfaces and actions, and agents by workspace](images/app-active-agents.png)
 
-The first tab counts agents, not events.
+The first tab opens with **Monthly Active Agents (MAA)**: the different agents that were active in the last 30 days. Everything on this tab counts agents, not events.
 
 | Part | Shows |
 |---|---|
-| Monthly, Weekly and Daily Active Agents | Agents active in the last 30, 7 and 1 days, ending on the last complete day |
+| **Monthly Active Agents** | Your MAA: agents active in the 30 days ending on the last complete day |
+| Weekly and Daily Active Agents | The same count over 7 days and 1 day |
 | Agents per Person | Active agents divided by the people who own them |
 | Active Principals | Non-human identities that were active, reviewed or not |
 | Unreviewed Identities | Active identities that nobody has labelled |
@@ -39,7 +40,7 @@ Command line equivalent: `agent-ops metrics --by surface,action,workspace --peri
 
 ![The Total usage tab: events over time stacked by workload, with tables and bars by action, agent, workspace and item](images/app-total-usage.png)
 
-This tab counts events, across every agent.
+MAA tells you how many agents were active. This tab tells you how much they did: it counts events, across every agent.
 
 - **Cards**: events, active agents, active days, workspaces touched and items touched.
 - **Events over time, by workload**: one column per day, week or month. Each workload keeps its colour.
@@ -61,11 +62,11 @@ If the agent is labelled Mixed, the tab says so and advises giving the agent its
 
 Command line equivalent: `agent-ops metrics --agent "Contoso Sales Agent" --by surface,item --period day`.
 
-## Review identities: decide what counts
+## Review identities: decide what counts towards MAA
 
 ![The Review identities tab: an identity with its suggested label and evidence, next to the form to label it](images/app-review-identities.png)
 
-Every non-human identity in the log gets a card. Unlabelled ones come first, busiest at the top.
+Only identities you label Agent or Mixed count in MAA. Every non-human identity in the log gets a card. Unlabelled ones come first, busiest at the top.
 
 - **Suggestion**: a label and the reason for it. Suggestions come from [fixed rules](./how-it-works.md#suggested-labels), and a person decides. The only label Agent Ops sets itself is Automation, for its own daily load.
 - **Evidence**: the type of identity, its events in 30 days, what it touched, and in which workspaces.

@@ -1,6 +1,6 @@
 # How It Works
 
-Agent Ops reads the activity log that Fabric already keeps, works out who was behind each event, and counts the identities that a person has confirmed as agents.
+Agent Ops reads the activity log that Fabric already keeps, works out who was behind each event, and counts the identities that a person has confirmed as agents. The result is your [Monthly Active Agents (MAA)](./monthly-active-agents.md).
 
 ![How Agent Ops works: the activity log goes through two notebooks into a lakehouse and a semantic model, which feeds the app and the report. Labels come from a database](images/how-it-works.png)
 
@@ -73,9 +73,9 @@ A few activities that only record notebook session housekeeping are left out of 
 
 | Measure | Meaning |
 |---|---|
-| Daily Active Agents | Agents with at least one event on the last complete day |
-| Weekly Active Agents | The same for the 7 days ending on that day |
-| Monthly Active Agents | The same for the 30 days ending on that day |
+| **Monthly Active Agents (MAA)** | Agents with at least one event in the 30 days ending on the last complete day. [More about MAA](./monthly-active-agents.md) |
+| Weekly Active Agents (WAA) | The same for the 7 days ending on that day |
+| Daily Active Agents (DAA) | The same for that day alone |
 | Active Principals | Active non-human identities, with or without a label. Those labelled Human are left out |
 | Unreviewed Identities | Active identities without a label |
 | Active Automations | Active identities labelled Automation |

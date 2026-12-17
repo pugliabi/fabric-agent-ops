@@ -1,7 +1,19 @@
 # FAQ
 
+**What is MAA?**
+Monthly Active Agents (MAA): the number of different AI agents that did something in your Fabric tenant in the last 30 days. It is the main number in Agent Ops. See [Monthly Active Agents](./monthly-active-agents.md).
+
+**How is MAA different from MAU?**
+Monthly active users (MAU) counts people. MAA counts agents, and leaves people out.
+
+**Why is my MAA zero?**
+Nothing is labelled Agent or Mixed yet, or the numbers have not been refreshed since. [Label your first agent](./getting-started.md#label-your-first-agent).
+
+**Do I have to wait a month for a useful MAA?**
+No. The first run loads about 28 days of history, and labels apply to all of it.
+
 **What counts as an agent?**
-An identity that a person has labelled Agent or Mixed. Agent Ops suggests labels and does not decide. The one label it sets itself is Automation, for its own daily load.
+An identity that a person has labelled Agent or Mixed. Those are the ones in MAA. Agent Ops suggests labels and does not decide. The one label it sets itself is Automation, for its own daily load.
 
 **Does my data leave my tenant?**
 No. Everything is stored in the workspace you choose. The tools call Microsoft's services, and download open-source packages during the install. Details: [Where your data goes](./how-it-works.md#where-your-data-goes).

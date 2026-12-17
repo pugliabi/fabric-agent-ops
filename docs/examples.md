@@ -2,6 +2,14 @@
 
 Copy-pasteable recipes. They assume that `agent-ops` is on your path and that you are in the folder you installed from: see [Run commands later](./getting-started.md#run-commands-later). The names are invented.
 
+## Get your MAA
+
+```
+agent-ops metrics
+```
+
+This prints Monthly Active Agents (MAA) with the weekly and daily counts, Stickiness and the other headline numbers. [What MAA counts](./monthly-active-agents.md#what-counts).
+
 ## See what is waiting for a label
 
 ```
@@ -43,8 +51,9 @@ Changed your mind? `agent-ops split <alias>` makes it stand alone again. In the 
 
 | Question | Command |
 |---|---|
-| How many agents were active this month? | `agent-ops metrics` |
-| Is that number growing? | `agent-ops metrics --period week` |
+| What is our MAA? | `agent-ops metrics` |
+| Is the number of active agents growing? | `agent-ops metrics --period week,month` |
+| In which workspaces do those agents work? | `agent-ops metrics --by workspace` |
 | Which agent does the most? | `agent-ops metrics --by agent` |
 | Which parts of Fabric do agents work in? | `agent-ops metrics --by surface` |
 | What did one agent work on, day by day? | `agent-ops metrics --agent "Contoso Sales Agent" --by surface,item --period day` |
@@ -53,7 +62,7 @@ The headline numbers and `--by` cover the last 30 loaded days. `--period` covers
 
 `--by surface,action` prints two separate tables. For one table of surface against action, use the app or the report.
 
-## Put a number in a script
+## Put your MAA in a script
 
 ```
 agent-ops metrics --json

@@ -1,12 +1,15 @@
 # Documentation Index
 
+Agent Ops measures **Monthly Active Agents (MAA)** in Microsoft Fabric: how many AI agents work in your tenant each month. New to the metric? Read [Monthly Active Agents](./monthly-active-agents.md) first.
+
 Start at the [README](../README.md) for the overview and the tour.
 
 ## Guides
 
 | Doc | What's in it |
 |---|---|
-| [getting-started.md](./getting-started.md) | What you need, the guided setup step by step, labelling your first agent, checking the install |
+| [monthly-active-agents.md](./monthly-active-agents.md) | What MAA is, what counts, where to see it, why it changes and how to report it |
+| [getting-started.md](./getting-started.md) | What you need, the guided setup step by step, getting your first MAA, checking the install |
 | [features.md](./features.md) | Every tab of the app, the Power BI report and the command line, with screenshots |
 | [examples.md](./examples.md) | Recipes for common questions and jobs |
 

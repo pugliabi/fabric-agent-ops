@@ -99,7 +99,7 @@ Start with `agent-ops doctor`. It checks the sign-in, the permissions, the items
 
 ## The numbers
 
-### Problem: Every agent number is zero
+### Problem: MAA and every other agent number is zero
 
 **Cause**: Nothing is labelled Agent or Mixed yet, or the numbers have not been refreshed since you labelled something.
 

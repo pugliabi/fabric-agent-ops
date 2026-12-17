@@ -64,6 +64,8 @@ Labels one identity: `agent-ops verify <principal> --label <label>`. `<principal
 
 ### agent-ops metrics
 
+Prints [Monthly Active Agents (MAA)](./monthly-active-agents.md) and the other headline numbers.
+
 | Option | What it does |
 |---|---|
 | `--by <list>` | Any of `surface`, `action`, `workspace`, `agent`, `item`, separated by commas. `item` lists the top 20 |

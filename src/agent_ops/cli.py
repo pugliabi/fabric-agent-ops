@@ -28,7 +28,7 @@ def build_parser():
                         help="workspace name or ID; remembered after init in .agent-ops/state.json")
     shared.add_argument("--auth", choices=("browser", "service-principal", "azure-cli"), default=argparse.SUPPRESS)
     parser = argparse.ArgumentParser(prog="agent-ops", parents=[shared],
-                                     description="Monthly active agents for your own Microsoft Fabric tenant.")
+                                     description="Monthly Active Agents (MAA) for Microsoft Fabric.")
     commands = parser.add_subparsers(dest="command", required=True, metavar="command")
 
     def add(name, text):
