@@ -11,6 +11,8 @@ Your data stays in your tenant. Nothing is hosted elsewhere.
 You need Python 3.11 or later, a workspace on a Fabric capacity, and an account that can read the tenant's activity log (a Fabric administrator, or a service principal allowed by the tenant setting "Service principals can access read-only admin APIs"). The app also needs Node.js 22; without it you get the Power BI report instead.
 
 ```
+git clone https://github.com/pugliabi/fabric-agent-ops.git
+cd fabric-agent-ops
 pip install .
 agent-ops init --workspace "<name or id>" --time-zone America/New_York
 ```
@@ -68,3 +70,7 @@ The logic in `src/agent_ops/core/`, `src/agent_ops/candidates.py` and `maps/` is
 
 - Design: [`docs/superpowers/specs/2026-12-16-agent-ops-design.md`](docs/superpowers/specs/2026-12-16-agent-ops-design.md)
 - Build decisions: [`docs/superpowers/plans/2026-12-16-agent-ops.md`](docs/superpowers/plans/2026-12-16-agent-ops.md)
+
+## Licence
+
+[MIT](LICENSE)

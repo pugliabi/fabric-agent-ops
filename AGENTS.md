@@ -8,7 +8,7 @@ Read `docs/superpowers/specs/2026-12-16-agent-ops-design.md` before writing anyt
 
 ## Rules
 
-- **Keep this repository private.** It is a gift that has not been given yet. Do not publish it, open public issues, or post about it.
+- **Write for a public repository.** Anyone can read what is committed here, history included.
 - **Never commit secrets.** No client secrets, tokens, tenant-specific IDs or real user names in code, notebooks, fixtures or commit messages. Credentials come from environment variables or Azure Key Vault (spec section 10).
 - **No LLM calls in version 1.** The suggestion engine is rules only (spec section 7).
 - **Fixtures are anonymised.** If you add events to `tests/fixtures/`, replace GUIDs, user names, workspace names and item names first, and drop `ClientIP`.

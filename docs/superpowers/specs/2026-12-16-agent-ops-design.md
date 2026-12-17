@@ -3,7 +3,7 @@
 - **Date:** 2026-12-16
 - **Status:** Draft for Tommy's review. No code exists yet.
 - **Owner:** Tommy Puglia (Puglia BI Consulting)
-- **Deadline:** First working version by Monday 2026-12-21 (Explicit Measures Secret Santa episode). The recipient is Mike Carlo. Keep the repo private until then.
+- **Deadline:** First working version by Monday 2026-12-21 (Explicit Measures Secret Santa episode). The recipient is Mike Carlo.
 
 ## 1. What this is
 
