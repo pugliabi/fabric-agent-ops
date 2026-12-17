@@ -6,11 +6,11 @@ from datetime import datetime, timedelta, timezone
 
 from . import graph_client, installer
 from .app_deploy import AppSkipped
-from .auth import POWER_BI, Auth
+from .auth import GRAPH, POWER_BI, SQL, STORAGE, Auth, SignInError, forget_account
 from .core.activity import PERMISSION_HELP, ActivityApiError, NotPermitted, fetch_day
 from .core.identity import normalize_user_id
 from .fabric_client import FabricClient, FabricError
-from .installer import Installer, InstallError, find_workspace, load_state
+from .installer import Installer, InstallError, find_workspace, load_state, save_state
 from .metrics import read_metrics
 from .registry import Registry, find_principal
 
@@ -20,7 +20,7 @@ GRAPH_FILE = "agent_ops/graph_principals.json"
 
 class AgentOps:
     def __init__(self, workspace=None, auth_method=None, log=lambda message: None):
-        self.log, self.auth = log, Auth(auth_method)
+        self.log, self.auth = log, Auth(auth_method, load_state().get("auth"))
         self.client = FabricClient(self.auth, log)
         self._workspace_arg, self._installer, self._registry = workspace, None, None
 
@@ -32,8 +32,8 @@ class AgentOps:
             state = load_state()
             target = self._workspace_arg or state.get("workspace_id")
             if not target:
-                raise InstallError("Nothing is installed from this folder. Run agent-ops init --workspace <name>, "
-                                   "or pass --workspace.")
+                raise InstallError("Nothing is installed from this folder. Run agent-ops setup to be guided through "
+                                   "it, or agent-ops init --workspace <name>.")
             self._installer = Installer(self.client, find_workspace(self.client, target), state)
             self._installer.locate()
         return self._installer
@@ -54,8 +54,8 @@ class AgentOps:
             aliases = {a for r in self.registry.principals() for a in (r["evidence"] or {}).get("aliases", [])}
             unknown = sorted(a for a in aliases if normalize_user_id(a)[0] == "principal" and a not in known)
             people = graph_client.fetch_people(self.client, unknown) if unknown else []
-        except FabricError as e:
-            if e.status not in (401, 403):
+        except (FabricError, SignInError) as e:
+            if isinstance(e, FabricError) and e.status not in (401, 403):
                 raise
             self.log("Microsoft Graph is not available to this identity: names stay unresolved and merges manual")
             return None
@@ -63,20 +63,77 @@ class AgentOps:
                            json.dumps(principals + people))
         return {"principals": len(principals), "people": len(people)}
 
-    def _check_activity_log(self):
+    def check_activity_log(self):
+        """The number of events yesterday. Raises NotPermitted without access."""
         day = (datetime.now(timezone.utc) - timedelta(days=1)).date().isoformat()
         return len(fetch_day(day, lambda: self.auth.token(POWER_BI)))
+
+    # -- what setup asks about
+
+    def forget_account(self):
+        forget_account()
+
+    def sign_in_everywhere(self):
+        """Ask for every token now, so no sign-in page appears halfway through the install."""
+        for scope in (STORAGE, SQL):
+            self.auth.token(scope)
+        try:
+            self.auth.token(GRAPH)
+        except SignInError:
+            pass  # optional; init says what is lost without it
+
+    def workspaces(self):
+        """Workspaces this identity can create items in: the usable ones, and (workspace, reason) for the rest."""
+        capacities = {c["id"]: c for c in self.client.list("/capacities")}
+        usable, blocked = [], []
+        for ws in self.client.list("/workspaces?roles=Admin,Member,Contributor"):
+            if ws["type"] != "Workspace":
+                continue
+            capacity = capacities.get(ws.get("capacityId"), {})  # absent when the identity may not see it
+            sku = capacity.get("sku", "")
+            if not ws.get("capacityId"):
+                blocked.append((ws, "no Fabric capacity"))
+            elif sku.startswith("PP"):
+                blocked.append((ws, "Premium Per User, which cannot hold Fabric items"))
+            elif sku and not sku.startswith(("F", "P")):
+                blocked.append((ws, f"its capacity ({sku}) cannot hold Fabric items"))
+            elif capacity.get("state", "Active") != "Active":
+                blocked.append((ws, "its capacity is paused"))
+            else:
+                usable.append(ws)
+        usable.sort(key=lambda ws: ws["displayName"].lower())
+        return usable, blocked
+
+    def existing(self, workspace):
+        """Whether Agent Ops is in this workspace already, and the time zone it uses. Changes nothing."""
+        base = f"/workspaces/{workspace['id']}"
+        items = {(i["type"], i["displayName"]): i["id"] for i in self.client.list(f"{base}/items")}
+        found = {name for name, kind in installer.TYPES.items() if (kind, name) in items}
+        zone = None
+        if installer.DATABASE in found:
+            self.log("Reading the settings of the install that is already there")
+            try:
+                p = self.client.get(f"{base}/sqlDatabases/{items['SQLDatabase', installer.DATABASE]}")["properties"]
+                zone = Registry(self.auth, p["serverFqdn"], p["databaseName"]).settings().get("time_zone")
+            except Exception as e:  # a half-finished install has no settings yet; setup then suggests a zone and asks
+                self.log(f"Could not read them: {str(e)[:150]}")
+        return {"installed": bool(found), "time_zone": zone}
+
+    def use(self, workspace):
+        self._workspace_arg, self._installer, self._registry = workspace["id"], None, None
 
     # -- commands
 
     def init(self, time_zone=None, retention_days=None, backfill=True, app=True):
         started = time.time()
         self.log("Checking access to the activity log")
-        self._check_activity_log()
+        self.check_activity_log()
         inst = self.installer
         ws = self.client.get(f"/workspaces/{inst.workspace_id}")
         if not ws.get("capacityId"):
             raise InstallError(f"Workspace '{ws['displayName']}' has no Fabric capacity. Assign one in its settings.")
+        inst.state["auth"] = self.auth.method  # later commands sign in the same way
+        save_state(inst.state)
         inst.storage()
         self.log("Preparing the registry")
         self.registry.create_tables()
@@ -133,7 +190,7 @@ class AgentOps:
             return False
 
         check("Sign-in", lambda: "{kind} {name}".format(**self.auth.principal()), "Sign in again, or check AGENT_OPS_*")
-        check("Activity log", lambda: f"{self._check_activity_log()} events yesterday", "Try again later")
+        check("Activity log", lambda: f"{self.check_activity_log()} events yesterday", "Try again later")
         try:
             count = len(graph_client.fetch_principals(self.client))
             checks.append({"check": "Microsoft Graph (optional)", "status": "ok", "detail": f"{count} principals", "fix": None})
@@ -211,4 +268,4 @@ class AgentOps:
         return {"removed": self.installer.uninstall()}
 
 
-ERRORS = (InstallError, FabricError, ActivityApiError, ValueError)
+ERRORS = (InstallError, SignInError, FabricError, ActivityApiError, ValueError)

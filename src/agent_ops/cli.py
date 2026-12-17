@@ -34,6 +34,7 @@ def build_parser():
     def add(name, text):
         return commands.add_parser(name, help=text, description=text, parents=[shared])
 
+    add("setup", "Start here: asks how to sign in and which workspace to use, then installs")
     p = add("init", "Create or repair every item, load the available history, print the link")
     p.add_argument("--time-zone", help="IANA name used to decide what a day is, e.g. America/New_York (default UTC)")
     p.add_argument("--retention-days", type=int, help="days of raw events to keep (default 90)")
@@ -142,10 +143,21 @@ def main(argv=None):
     from .registry import UnknownPrincipal
 
     try:
+        if args.command == "setup":
+            if args.json or not sys.stdin.isatty():
+                raise AgentOpsError("setup asks questions, so it needs a terminal. "
+                                    "Without one, use agent-ops init --workspace <name or id>.")
+            from . import wizard
+
+            return wizard.run(args.auth)
         result = run(open_app(args), args)
     except (AgentOpsError, UnknownPrincipal, *ERRORS) as e:
         print(json.dumps({"error": str(e)}) if args.json else f"Error: {e}", file=sys.stdout if args.json else sys.stderr)
         return 1
+    except KeyboardInterrupt:
+        print("\nStopped. Run agent-ops setup or the same command again to carry on; it never creates duplicates.",
+              file=sys.stderr)
+        return 130
     if args.json:
         print(json.dumps(result, indent=2, default=str))
     else:

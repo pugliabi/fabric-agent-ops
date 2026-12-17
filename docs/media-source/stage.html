@@ -1,0 +1,115 @@
+<!doctype html><meta charset="utf-8"><title>Agent Ops tour</title>
+<style>
+:root{--bg:#0c1420;--panel:#131f30;--edge:#24364f;--ink:#eef4fb;--muted:#9db0c7;--blue:#4a9bf5;--teal:#2fd0a8}
+*{box-sizing:border-box}body{margin:0;width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif}
+.scene{position:absolute;inset:0;opacity:0;background:radial-gradient(1200px 700px at 25% 20%,#14273f 0,var(--bg) 70%)}
+.center{display:flex;flex-direction:column;justify-content:center;padding:0 160px}
+h1{font-size:128px;margin:0;letter-spacing:-3px;font-weight:700;line-height:1.05}h1 b{color:var(--blue);font-weight:700}
+.sub{font-size:44px;color:var(--muted);margin:24px 0 0;line-height:1.35}
+.mono{font-family:"Cascadia Code","Cascadia Mono",Consolas,monospace}
+.caption{position:absolute;left:0;right:0;bottom:34px;text-align:center;font-size:38px;font-weight:600;padding:0 120px}
+.caption small{display:block;font-weight:400;font-size:27px;color:var(--muted);margin-top:4px}
+.win{position:absolute;left:200px;top:34px;width:1520px;height:893px;border-radius:14px;overflow:hidden;border:1px solid var(--edge);background:#f5f7f9;box-shadow:0 30px 80px #0008}
+.bar{height:38px;background:#1a2a40;display:flex;align-items:center;padding:0 16px;gap:9px;color:var(--muted);font-size:17px}
+.bar i{width:13px;height:13px;border-radius:50%;background:#3b516f}.bar span{margin-left:14px}
+.view{position:relative;width:1520px;height:855px;overflow:hidden}.view img{position:absolute;inset:0;width:1520px;height:855px}
+.cursor{position:absolute;width:34px;height:34px;filter:drop-shadow(0 2px 3px #0007)}
+.ring{position:absolute;width:60px;height:60px;margin:-30px;border-radius:50%;border:4px solid var(--blue)}
+.term{background:#0a111b}.term .view{padding:22px 30px}.lines{white-space:pre-wrap;font-size:23px;line-height:34px}
+.lines .step{color:var(--teal);font-weight:700}.lines .typed{color:#ffd479}.lines .prompt{color:var(--blue)}
+.node rect{fill:var(--panel);stroke:var(--edge);stroke-width:2}.node text{fill:var(--ink);font-size:22px;font-weight:600;text-anchor:middle}.node .n{fill:var(--muted);font-size:19px;font-weight:400}
+.arrow{stroke:var(--blue);stroke-width:3;fill:none;marker-end:url(#a)}.both{marker-start:url(#a)}.lbl{fill:var(--muted);font-size:19px;text-anchor:middle}
+.sample{position:absolute;right:26px;top:8px;font-size:17px;color:var(--muted);z-index:9}
+</style>
+<body><script>
+const MARK=(s)=>`<svg width="${s}" height="${s}" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#1a5fb0"/><rect x="22" y="54" width="14" height="24" rx="4" fill="#9fcbff"/><rect x="43" y="40" width="14" height="38" rx="4" fill="#cfe5ff"/><rect x="64" y="48" width="14" height="30" rx="4" fill="#fff"/><circle cx="71" cy="30" r="9" fill="#2fd0a8"/></svg>`;
+const N=(x,y,t,n,id)=>`<g class="node" data-id="${id}"><rect x="${x}" y="${y}" width="270" height="104" rx="14"/><text x="${x+135}" y="${y+46}">${t}</text><text class="n" x="${x+135}" y="${y+76}">${n}</text></g>`;
+const A=(d,id,both)=>`<path class="arrow ${both?'both':''}" d="${d}" data-id="${id}"/>`;
+const L=(x,y,t,id)=>`<text class="lbl" x="${x}" y="${y}" data-id="${id}">${t}</text>`;
+const DIAGRAM=`<svg width="1800" height="760" viewBox="0 0 1800 760"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a9bf5"/></marker></defs>
+<rect data-id="1" x="370" y="30" width="1410" height="690" rx="22" fill="#4a9bf50a" stroke="#24364f" stroke-width="2" stroke-dasharray="9 8"/><text data-id="1" x="395" y="72" fill="#9db0c7" font-size="23">Your Fabric workspace</text>
+${N(20,250,'Activity log','your tenant',0)}${A('M290 302H400',1)}${N(405,250,'Load_AgentOps_NB','notebook, every day',1)}${A('M675 302H765',2)}${N(770,250,'AgentOps_LH','lakehouse',2)}
+${A('M905 354V505',3,1)}${N(770,510,'Transform_AgentOps_NB','finds the identities',3)}${A('M1040 302H1125',4)}${N(1130,250,'AgentOps_SM','semantic model',4)}
+${A('M1400 285C1440 285 1440 180 1480 180',5)}${A('M1400 319C1440 319 1440 390 1480 390',5)}${N(1485,128,'AgentOps_Report','Power BI report',5)}${N(1485,338,'Agent Ops','Fabric app',5)}
+${N(1130,510,'AgentOps_DB','SQL database',6)}${A('M1620 442V562H1405',6)}${L(1512,590,'labels you save',6)}${A('M1125 562H1045',6,1)}</svg>`;
+
+let P={},SETUP=[];
+const scenes=[],el=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};
+const ease=(x)=>x<=0?0:x>=1?1:x*x*(3-2*x);
+const CURSOR='<svg class="cursor" viewBox="0 0 24 24"><path d="M4 2l15 11-7 1 4 7-3 1.500-4-7-5 5z" fill="#111" stroke="#fff" stroke-width="1.500"/></svg>';
+
+function add(secs,node,draw){scenes.push({secs,node,draw:draw||(()=>{})});document.body.append(node)}
+/** steps: [second, image, [pointer name, click?] or null, caption, small caption] */
+function appScene(secs,steps){
+  const names=[...new Set(steps.map(s=>s[1]))];
+  const n=el(`<div class="scene"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Agent Ops, Fabric app</span><span class="sample">Contoso is a made-up company. All data is invented.</span></div><div class="view">${names.map(i=>`<img data-i="${i}" src="build/${i}.jpg">`).join('')}<div class="ring"></div>${CURSOR}</div></div><div class="caption"></div></div>`);
+  const cap=n.querySelector('.caption'),cur=n.querySelector('.cursor'),ring=n.querySelector('.ring'),k=1520/1280;
+  add(secs,n,(t)=>{
+    let i=steps.findLastIndex(s=>s[0]<=t);const s=steps[i],prev=steps[i-1];
+    for(const im of n.querySelectorAll('img')){const me=im.dataset.i;im.style.opacity=me===s[1]?ease((t-s[0])/.25):prev&&me===prev[1]?1:0;im.style.zIndex=me===s[1]?2:1}
+    if(prev&&prev[1]===s[1])n.querySelector(`[data-i="${s[1]}"]`).style.opacity=1;
+    if(!prev)n.querySelector(`[data-i="${s[1]}"]`).style.opacity=1;
+    cap.innerHTML=s[3]+(s[4]?`<small>${s[4]}</small>`:'');
+    // The pointer arrives just before the step it causes.
+    const stops=[[0,[980,620]],...steps.filter(x=>x[2]).map(x=>[Math.max(.1,x[0]-.15),P[x[2][0]],x[2][1]])];
+    let a=stops[0],b=null;for(const st of stops){if(st[0]<=t)a=st;else{b=st;break}}
+    const f=b?ease((t-(b[0]-.9))/.9):0,x=a[1][0]+(b?(b[1][0]-a[1][0])*f:0),y=a[1][1]+(b?(b[1][1]-a[1][1])*f:0);
+    cur.style.cssText=`left:${x*k-5}px;top:${y*k-3}px;z-index:9`;
+    const c=stops.findLast(st=>st[2]&&st[0]<=t&&t-st[0]<.5);
+    ring.style.cssText=c?`left:${c[1][0]*k}px;top:${c[1][1]*k}px;z-index:8;opacity:${1-(t-c[0])/.5};transform:scale(${.4+(t-c[0])*1.8})`:'opacity:0';
+  });
+}
+const esc=(s)=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function termScene(){
+  const n=el(`<div class="scene"><div class="win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><span class="sample">Contoso is a made-up company. All data is invented.</span></div><div class="view mono"><div class="lines"></div></div></div><div class="caption"></div></div>`);
+  const ev=[];let t=.6;
+  const type=(cls,text,speed)=>{[...text].forEach((c)=>{t+=speed;ev.push([t,cls,c])})};
+  const line=(s)=>{ev.push([t,/^\s*Step \d/.test(s)?'step':'',s+'\n'])};
+  for(const c of ['git clone https://github.com/pugliabi/fabric-agent-ops.git','cd fabric-agent-ops','python install.py']){ev.push([t,'prompt','> ']);type('typed',c,.022);t+=.35;ev.push([t,'','\n'])}
+  t+=.2;line('Creating a private Python environment in .venv');t+=.6;line('Installing Agent Ops (about a minute the first time)');t+=1;line('');
+  const caps=[[0,'Install: clone the repo and run one script','It sets up a private Python environment, then asks what it needs']];
+  const CAP={2:['Sign in the way you prefer','Browser, Azure CLI or service principal'],3:['It checks your permission first','Nothing has been created yet'],4:['Pick a workspace from your own list','Ones that cannot hold Fabric items are listed with the reason'],5:['Set your time zone, and choose the app',''],6:['Nothing is created until you say yes',''],7:['Then it builds everything','About five minutes, and it needs nothing more from you']};
+  for(const [kind,text] of SETUP){
+    if(kind==='say'){for(const s of text.split('\n')){const m=/^Step (\d)/.exec(s);if(m){t+=.75;if(CAP[m[1]])caps.push([t,...CAP[m[1]]])}
+      line(s);t+=/^  (Creating|Building|Loading|Updating|Preparing|Installing)/.test(s)?.28:.05}}
+    else if(kind==='ask'){ev.push([t,'',text]);t+=.75}
+    else{type('typed',text,.05);t+=.18;ev.push([t,'','\n'])}
+  }
+  const box=n.querySelector('.lines'),cap=n.querySelector('.caption');
+  add(t+2.2,n,(now)=>{
+    let h='',last=null,buf='';const flush=()=>{if(buf)h+=`<span class="${last}">${esc(buf)}</span>`;buf=''};
+    for(const [at,cls,s] of ev){if(at>now)break;if(cls!==last){flush();last=cls}buf+=s}flush();
+    box.innerHTML=h+(now%1<.6?'▌':' ');box.style.transform=`translateY(${Math.min(0,811-box.offsetHeight)}px)`;
+    const c=caps.findLast(c=>c[0]<=now);cap.innerHTML=c[1]+(c[2]?`<small>${c[2]}</small>`:'');
+  });
+  return ev;
+}
+async function build(){
+  P=await (await fetch('build/states.json')).json();SETUP=await (await fetch('build/setup.json')).json();
+  const title=el(`<div class="scene center"><div style="display:flex;align-items:center;gap:56px">${MARK(220)}<div><h1>Agent Ops <b>for Fabric</b></h1><p class="sub">See how many AI agents work in your Fabric tenant,<br>and what each one does.</p></div></div></div>`);
+  add(4.5,title,(t)=>{title.firstElementChild.style.cssText+=`;opacity:${ease(t/.6)};transform:translateY(${30*(1-ease(t/.7))}px)`});
+  const how=el(`<div class="scene"><div style="position:absolute;left:60px;top:110px">${DIAGRAM}</div><div class="caption"></div></div>`),parts=[...how.querySelectorAll('[data-id]')];
+  const HC=[[0,'Fabric already logs what every identity does'],[2.2,'A daily load keeps that history in your own workspace'],[5.2,'It works out who is who, and one model holds every number'],[8,'You read it in an app or a Power BI report'],[10,'You decide which identities are agents','Your data stays in your tenant']];
+  const IN=[.2,1.8,2.8,4.4,5.6,7.4,9.6];
+  add(13,how,(t)=>{parts.forEach(p=>p.style.opacity=ease((t-IN[p.dataset.id])/.5));const c=HC.findLast(c=>c[0]<=t);how.querySelector('.caption').innerHTML=c[1]+(c[2]?`<small>${c[2]}</small>`:'')});
+  termScene();
+  appScene(11.5,[[0,'review1',null,'Review identities: say which ones are agents','It suggests a label and shows the evidence. You decide.'],[4,'review2',['label',1],'Choose a label','Agent, Automation, Human, Ignore or Mixed'],[6.3,'review3',['Name',1],'Add a name, an owner and the tool'],[8.8,'review4',['save',1],'Save and refresh updates the numbers','This takes a few minutes']]);
+  appScene(10,[[0,'active1',['Active agents',0],'Active agents: how many, by day, week and month','Each agent counts once in a total'],[4,'active2',['line',0],'Point at the line for a day'],[6.6,'active3',['week',1],'Or group by week or month']]);
+  appScene(11,[[0,'usage1',['Total usage',0],'Total usage: everything all agents did','Events over time, split by workload'],[4,'usage2',['column',0],'Point at a column for its numbers'],[7.2,'usage3',null,'See which agent and workspace it came from'],[9.4,'usage3',['bar',0],'Select an agent to look closer']]);
+  appScene(10.5,[[0,'detail1',null,'Agent detail: one agent at a time','Who owns it, when it works and what it works on'],[4,'detail2',['seven',1],'Switch between 7 days, 30 days and everything'],[7,'detail3',null,'Down to the items it touched']]);
+  const end=el(`<div class="scene center" style="align-items:center;text-align:center">${MARK(130)}<p class="mono" style="font-size:54px;margin:50px 0 10px">python install.py</p><p class="sub mono" style="font-size:34px">github.com/pugliabi/fabric-agent-ops</p><p class="sub" style="font-size:28px">Runs in your own Fabric workspace. MIT licence.</p></div>`);
+  add(5,end);
+  let at=0;for(const s of scenes){s.at=at;at+=s.secs}
+  window.total=at;window.starts=scenes.map(s=>s.at);
+  await Promise.all([...document.images].map(i=>i.decode()));
+}
+window.render=(t)=>{for(const s of scenes){const l=t-s.at,on=l>=0&&l<s.secs;s.node.style.display=on?'':'none';if(on){s.node.style.opacity=Math.min(s.at?ease(l/.35):1,s.at+s.secs<total-.01?ease((s.secs-l)/.25):1);s.draw(l)}}};
+window.still=(what)=>{
+  document.body.innerHTML='';const size=(w,h)=>{document.body.style.cssText=`width:${w}px;height:${h}px`;return [w,h]};
+  if(what==='banner'){document.body.append(el(`<div class="scene" style="opacity:1"><div style="position:absolute;left:80px;top:150px;display:flex;gap:56px;align-items:center">${MARK(250)}<div><h1 style="font-size:100px">Agent Ops</h1><h1 style="font-size:60px;letter-spacing:-1px"><b>for Microsoft Fabric</b></h1><p class="sub" style="font-size:29px">See how many AI agents work in your<br>Fabric tenant, and what each one does.</p></div></div><div style="position:absolute;left:0;right:0;bottom:0;height:72px;background:#13263f;border-top:2px solid var(--blue);display:flex;justify-content:space-between;align-items:center;padding:0 56px;font-size:19px" class="mono"><span style="color:var(--blue)">APP + REPORT + CLI &nbsp;·&nbsp; MIT</span><span>github.com/pugliabi/fabric-agent-ops</span></div></div>`));return size(1280,600)}
+  if(what==='diagram'){document.body.append(el(`<div class="scene" style="opacity:1"><div style="position:absolute;left:30px;top:20px">${DIAGRAM}</div></div>`));return size(1860,800)}
+  let h='<span class="prompt">&gt; </span><span class="typed">python install.py</span>\n';for(const [k,s] of SETUP){if(/Step 7/.test(s))break;h+=k==='type'?`<span class="typed">${esc(s)}</span>\n`:k==='ask'?esc(s):s.split('\n').map(x=>`<span class="${/^Step/.test(x)?'step':''}">${esc(x)}</span>\n`).join('')}
+  const n=el(`<div style="background:#0a111b;width:1500px"><div class="bar"><i></i><i></i><i></i><span>Terminal</span></div><div class="lines mono" style="padding:18px 28px;font-size:20px;line-height:28px">${h}</div></div>`);document.body.append(n);return size(1500,n.offsetHeight);
+};
+window.ready=build();
+</script></body>

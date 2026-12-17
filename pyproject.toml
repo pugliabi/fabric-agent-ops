@@ -15,6 +15,7 @@ dependencies = [
   "mssql-python>=1.0",
   "requests>=2.31",
   "tzdata; platform_system == 'Windows'",
+  "tzlocal>=5",
 ]
 
 [project.optional-dependencies]

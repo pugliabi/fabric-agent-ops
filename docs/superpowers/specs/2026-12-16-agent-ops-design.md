@@ -46,7 +46,7 @@ Not seen in this sample, so unproven: an agent viewing a report, the Power BI MC
 
 ## 3. User flow
 
-1. **Install.** A person or their agent runs `agent-ops init` and signs in. The command creates the Fabric items (section 4), backfills the available history, and prints a link to the app.
+1. **Install.** A person runs `python install.py` and answers its questions; an agent runs `agent-ops init`. The command creates the Fabric items (section 4), backfills the available history, and prints a link to the app.
 2. **Connect.** The installer checks that the identity can read the activity log and, optionally, look up names in Microsoft Entra. If a permission is missing it stops and names the exact tenant setting or consent needed (section 10).
 3. **Suggest.** The app (or `agent-ops candidates`) lists every identity that looks non-human, with evidence and a suggested label.
 4. **Verify.** The person ticks the real agents and gives each a name, an owner and the tool behind it. Duplicate identities are shown already merged, and can be merged or split by hand.
@@ -272,6 +272,7 @@ Python package `agent-ops`, one entry point. Every command accepts `--json` for 
 
 | Command | Does |
 |---|---|
+| `agent-ops setup` | Guided install, started by `python install.py`: sign-in, permission check, workspace list, options, confirmation, then `init`. Needs a terminal |
 | `agent-ops init --workspace <name or id>` | Creates or repairs all items, backfills history, prints the app link |
 | `agent-ops doctor` | Checks permissions and item health; prints exactly what to fix |
 | `agent-ops refresh [--days N]` | Runs the pipeline now |

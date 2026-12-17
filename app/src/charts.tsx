@@ -31,7 +31,7 @@ export function Trend({ rows, dateField, noun }: { rows: Row[]; dateField: strin
           </g>
         ))}
         {rows.map((_, i) => i % every === 0 && (
-          <text key={i} className="tick" x={x(i)} y={H - 6} textAnchor="middle">{label(i)}</text>
+          <text key={i} className="tick" x={x(i)} y={H - 6} textAnchor={x(i) > W - 30 ? 'end' : 'middle'}>{label(i)}</text>
         ))}
         <polyline className="line" points={values.map((v, i) => `${x(i)},${y(v)}`).join(' ')} />
         {rows.length < 8 && values.map((v, i) => <circle key={i} className="dot" cx={x(i)} cy={y(v)} r={4} />)}

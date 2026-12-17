@@ -92,6 +92,14 @@ _APP_SKIP = {"node_modules", "dist", ".temp", ".vite", ".deployments.json", "loc
 _APP_TEMPLATES = {"rayfin.yml", "function_app.ts"}
 
 
+def copy_app_packages(target):
+    """Only the files that say which packages to install. The rest needs the item IDs."""
+    for folder in ("", "rayfin/functions"):
+        (target / folder).mkdir(parents=True, exist_ok=True)
+        for name in ("package.json", "package-lock.json"):
+            (target / folder / name).write_bytes((DATA / "app" / folder / name).read_bytes())
+
+
 def render_app(target, values):
     """Copy the Fabric app source to a working folder and fill in the item IDs."""
     root = DATA / "app"

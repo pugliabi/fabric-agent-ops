@@ -121,7 +121,7 @@ def test_rayfin_exits_zero_when_a_connector_fails_but_we_do_not_call_that_deploy
     out = ('⚠️  Connector "registry" apply failed: DAB server responded with error: 400 Bad Request\n'
            "   Details: duplicate node\n🎉 Project is now deployed to Fabric!")
     monkeypatch.setattr(app_deploy.shutil, "which", lambda name: name)
-    monkeypatch.setattr(app_deploy.resources, "render_app", lambda folder, values: folder.mkdir(parents=True))
+    monkeypatch.setattr(app_deploy.resources, "render_app", lambda folder, values: None)
     monkeypatch.setattr(app_deploy, "_run", lambda command, cwd, what: type("R", (), {
         "returncode": 0, "stdout": out if what == "rayfin up" else "", "stderr": ""}))
     with pytest.raises(app_deploy.AppSkipped, match='Connector "registry" apply failed.*duplicate node'):
@@ -167,3 +167,20 @@ def test_a_removed_app_is_restored_under_its_own_name(monkeypatch):
     ids = {n: n for n in (installer.DATABASE, installer.MODEL, installer.PIPELINE)}
     installer.Installer(client, WS, {"workspace_id": "ws", "items": ids}).app()
     assert client.calls == [("POST", "recover"), ("PATCH", "app", "Agent Ops"), "repoint", "deploy"]
+
+
+@pytest.mark.parametrize("version, fine", [("v24.16.0", True), ("v22.0.0", True), ("v18.20.1", False)])
+def test_old_node_is_named_before_anything_is_created(monkeypatch, version, fine):
+    monkeypatch.setattr(app_deploy.shutil, "which", lambda name: name)
+    monkeypatch.setattr(app_deploy.subprocess, "run", lambda *a, **k: type("R", (), {"stdout": version + "\n"}))
+    problem = app_deploy.node_problem()
+    assert (problem is None) if fine else (version in problem)
+
+
+def test_rayfin_account_is_read_from_its_status(monkeypatch):
+    def status(code, text):  # Rayfin prints its status on stderr
+        monkeypatch.setattr(app_deploy, "_run", lambda *a: type("R", (), {"returncode": code, "stdout": "", "stderr": text}))
+        return app_deploy.signed_in_as()
+    assert status(0, "Signed in\n   Identity:  user\n   User:      me@example.com\n") == "me@example.com"
+    assert status(0, "Signed in") == app_deploy.UNNAMED
+    assert status(1, "Not signed in") is None

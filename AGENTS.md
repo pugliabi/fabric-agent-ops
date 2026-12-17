@@ -25,12 +25,13 @@ Run the tests, and for anything that touches Fabric, run the install smoke test 
 
 ## Command reference
 
-Every command accepts `--json` (result on stdout, progress on stderr), `--workspace` and `--auth browser|service-principal|azure-cli`. After `init`, the workspace is remembered in `.agent-ops/state.json` in the current folder. Failures exit 1 and, with `--json`, print `{"error": "..."}`.
+Every command except `setup` accepts `--json` (result on stdout, progress on stderr), `--workspace` and `--auth browser|service-principal|azure-cli`. After `init`, the workspace and sign-in method are remembered in `.agent-ops/state.json` in the current folder. Failures exit 1 and, with `--json`, print `{"error": "..."}`.
 
 For unattended use, set `AGENT_OPS_TENANT_ID`, `AGENT_OPS_CLIENT_ID` and `AGENT_OPS_CLIENT_SECRET`, or `AGENT_OPS_AUTH=azure-cli`.
 
 | Command | Does |
 |---|---|
+| `setup` | The guided install for a person at a terminal. It asks questions, so agents use `init` |
 | `init --workspace <name or id> [--time-zone <IANA>] [--retention-days N] [--no-app] [--no-run]` | Creates or repairs every item, loads the history, prints the link. Safe to repeat |
 | `doctor` | Checks permissions and item health. Each problem comes with its fix |
 | `refresh [--days N]` | Runs the pipeline now and waits for it (2 to 4 minutes) |
